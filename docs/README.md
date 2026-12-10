@@ -212,3 +212,11 @@ print('Hybrid retriever ready')
 ![alt text](image-23.png)
 
 ![alt text](image-24.png)
+
+![alt text](image-25.png)
+
+#### <b>HNSW (Hierarchical Navigable Small World):</b> is a graph-based algorithm for approximate nearest neighbor search in high-dimensional spaces. It is widely used in vector databases like Chroma to efficiently retrieve similar vectors (embeddings) from large datasets.
+
+![alt text](image-26.png)
+
+![alt text](image-27.png)

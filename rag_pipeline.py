@@ -51,6 +51,7 @@ LangChain itself is open source and free. LangSmith (the observability platform)
 Install with: pip install langchain langchain-openai
 Create your first chain in under 10 lines of code.
 """
+llm = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite", temperature=0,)
 
 def create_kb(pdf_path: str = "langchain_demo.pdf"):
     """Create a vector store from a PDF file."""
@@ -116,5 +117,37 @@ and if you don't know the answer, just say "I don't know."""
         print(f"Q: {q}")
         print(f"A: {answer}\n")
 
+def demo_rag_with_sources():
+
+    vector_store = create_kb()
+    retriever = vector_store.as_retriever(search_kwargs={"k": 2})
+
+    #RAG prompt template with sources
+    prompt = ChatPromptTemplate.from_template(
+        """
+        Answer the question based on the contxt below. Include with sources you used.
+
+        Context: {context}
+        Question: {question}
+        Answer: (include sources):
+        """)
+    def format_docs_with_sources(docs):
+            formatted = []
+            for i, doc in enumerate(docs):
+                source= doc.metadata.get("source", "unkown")
+                formatted.append(f"Source {i+1}: {source}\n{doc.page_content}")
+            return "\n\n".join(formatted)
+
+    rag_chain=(
+        {"context": retriever | format_docs_with_sources, "question": RunnablePassthrough()} #question is passed as-is without changing
+        | prompt
+        | llm
+        | StrOutputParser()
+    )
+
+    print("RAG with Sources Demo:\n")
+    answer = rag_chain.invoke("What are the core componenets of LangChain?")
+    print(f"Q: What are the core componenets of LangChain?")
+    print(f"A: {answer}\n")
 if __name__ == "__main__":
-    demo_basic_rag()
+    demo_rag_with_sources()
