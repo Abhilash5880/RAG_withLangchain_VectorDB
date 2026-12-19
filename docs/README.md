@@ -220,3 +220,77 @@ print('Hybrid retriever ready')
 ![alt text](image-26.png)
 
 ![alt text](image-27.png)
+
+#### Setting up m and ef
+![alt text](image-28.png)
+
+### SCALING: 
+![ ](image-29.png)
+
+![alt text](image-30.png)
+
+In this diagram, **Pinecone** and **pgvector** represent two contrasting production vector-storage strategies—**managed/serverless** vs. **self-hosted (inside PostgreSQL)**—once you move beyond local prototyping with tools like Chroma.
+
+---
+
+### 1. What They Are
+
+* **Pinecone (Managed Vector Database):** A cloud-hosted, serverless vector database built specifically for high-scale vector similarity search and retrieval. You send vectors and metadata over an API, and Pinecone handles infrastructure, scaling, and indexing automatically.
+* **pgvector (PostgreSQL Extension):** An open-source extension for PostgreSQL that adds a `vector` data type and similarity search/indexing (such as HNSW and IVFFlat) directly into an existing Postgres database.
+
+---
+
+### 2. How the Diagram Compares Them
+
+| Factor | Managed (**Pinecone**) | Self-Hosted (**pgvector**) |
+| --- | --- | --- |
+| **Scaling** | Automatic | You manage |
+| **Ops burden** | Zero / minimal | Significant (DB tuning, backups, capacity)
+ |
+| **Cost at scale** | Higher at large scale / heavy query & storage volume | Lower infrastructure cost at scale (shares existing Postgres) |
+| **Control** | Limited to managed service features | Full control over database, queries, and joins |
+
+The decision tree at the bottom summarizes the practical rule of thumb:
+
+* **Under ~1M vectors:** A single `pgvector` setup is usually plenty (especially if you already use Postgres).
+
+
+* **Above ~1M vectors with no DevOps team:** **Pinecone** saves operational overhead.
+
+
+* **Above ~1M vectors with a DevOps team where cost is the top priority:** **Self-hosted `pgvector**` often wins economically.
+
+
+* **Above ~1M vectors with a DevOps team where convenience beats cost optimization:** **Pinecone**.
+
+
+
+---
+
+### 3. Why This Matters for Your RAG Course & Project
+
+Right now you're running local/ephemeral Chroma instances in Python (`uv` + `langchain-chroma`) to learn chunking, embeddings, retrieval, and hybrid search. Understanding **Pinecone vs. pgvector** matters for two reasons:
+
+1. **Architecture & System Design Decisions:** In real apps, vector search rarely exists in isolation. `pgvector` shines when your app already stores users, permissions, or business records in Postgres and you want relational joins/filtering alongside vector search in one database. Pinecone shines when you want fast setup, serverless scaling, and zero database ops.
+2. **Portfolio & Resume Value:** Being able to explain *why* you chose a lightweight local store for prototyping versus `pgvector` (single-stack relational + vector) or Pinecone (managed scale with zero ops) shows production awareness—not just wiring up a demo chain.
+
+### COSTING
+![alt text](image-31.png)
+
+![alt text](image-32.png)
+
+![alt text](image-33.png)
+
+```python
+response = client.embeddings.create
+(
+    model="gemini-embedding-001",
+    input="Your text to embed here"
+    dimensions=512 #reduced from 1536
+)
+```
+![alt text](image-34.png)
+
+![alt text](image-35.png)
+
+![alt text](image-36.png)
