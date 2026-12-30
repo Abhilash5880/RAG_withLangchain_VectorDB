@@ -267,9 +267,9 @@ The decision tree at the bottom summarizes the practical rule of thumb:
 
 ---
 
-### 3. Why This Matters for Your RAG Course & Project
+### 3. Why This Matters for this RAG Course & Project
 
-Right now you're running local/ephemeral Chroma instances in Python (`uv` + `langchain-chroma`) to learn chunking, embeddings, retrieval, and hybrid search. Understanding **Pinecone vs. pgvector** matters for two reasons:
+Right now we're running local/ephemeral Chroma instances in Python (`uv` + `langchain-chroma`) to learn chunking, embeddings, retrieval, and hybrid search. Understanding **Pinecone vs. pgvector** matters for two reasons:
 
 1. **Architecture & System Design Decisions:** In real apps, vector search rarely exists in isolation. `pgvector` shines when your app already stores users, permissions, or business records in Postgres and you want relational joins/filtering alongside vector search in one database. Pinecone shines when you want fast setup, serverless scaling, and zero database ops.
 2. **Portfolio & Resume Value:** Being able to explain *why* you chose a lightweight local store for prototyping versus `pgvector` (single-stack relational + vector) or Pinecone (managed scale with zero ops) shows production awareness—not just wiring up a demo chain.
@@ -294,3 +294,13 @@ response = client.embeddings.create
 ![alt text](image-35.png)
 
 ![alt text](image-36.png)
+
+![alt text](image-37.png)
+
+![alt text](image-38.png)
+
+![alt text](image-39.png)
+
+![alt text](image-40.png)
+
+![alt text](image-41.png)
