@@ -58,19 +58,19 @@ Specifically, here is why the instructor uses it for this course:
 | **Run script** | `python main.py` (fails if you forgot to activate `.venv`) | `uv run main.py` |
 | **Clone & setup repo** | `python -m venv .venv` + `pip install -r requirements.txt` | `uv sync` |
 
-![alt text](image.png)
+![alt text](docs/image.png)
 
-![alt text](image-1.png)
+![alt text](docs/image-1.png)
 
-![alt text](image-2.png)
+![alt text](docs/image-2.png)
 
-![alt text](image-3.png)
+![alt text](docs/image-3.png)
 
-![alt text](image-4.png)
+![alt text](docs/image-4.png)
 
-![alt text](image-5.png)
+![alt text](docs/image-5.png)
 
-![alt text](image-6.png)
+![alt text](docs/image-6.png)
 
 ## What is Chroma DB? How is it useful in this RAG model?
 **Chroma** is an open-source **embedding (vector) database** designed specifically for AI and LLM applications. Instead of searching only for exact keyword matches like a traditional SQL table, Chroma stores your text chunks alongside numerical vector **embeddings**—arrays of numbers that capture semantic meaning—and retrieves chunks whose meanings are closest to a user's query.
@@ -94,7 +94,7 @@ Specifically, here is why the instructor uses it for this course:
 
 When the course reaches the Chroma lesson, install it into your `.venv` with `uv add chromadb langchain-chroma` (matching your embedding provider—such as Google's embedding model with `langchain-google-genai`) rather than `pip install`.
 
-![alt text](image-7.png)
+![alt text](docs/image-7.png)
 
 ### Flow of a RAG Query with Chroma DB
 1) The user submits a query (e.g., "What is LangChain?").
@@ -104,16 +104,16 @@ When the course reaches the Chroma lesson, install it into your `.venv` with `uv
 4) The top-k most relevant chunks are retrieved and passed to the LLM for generating a response.
 
 ### Why 90% RAG model fail in production?
-![alt text](image-8.png)
+![alt text](docs/image-8.png)
 
 1) Bad Chunking: If the text is split into chunks that are too small or too large, the model may not have enough context to generate accurate answers. For example, if a chunk contains only a single sentence, the model may not understand the broader context of the document.
-![alt text](image-9.png)
+![alt text](docs/image-9.png)
 
-![alt text](image-10.png)
+![alt text](docs/image-10.png)
 
-![alt text](image-11.png)
+![alt text](docs/image-11.png)
 
-![alt text](image-12.png)
+![alt text](docs/image-12.png)
 
 ###
 
@@ -167,13 +167,13 @@ In production RAG systems, BM25 rarely replaces vector search—instead, they ar
 2. **Rank Fusion (e.g., Reciprocal Rank Fusion / RRF):** Merge and re-rank the two candidate lists so chunks that rank high in *either* or *both* rise to the top.
 3. **Optional Reranking:** Pass the fused top-$N$ chunks to a cross-encoder reranker before feeding the final context into your LLM prompt.
 
-![alt text](image-13.png)
+![alt text](docs/image-13.png)
 
-![alt text](image-14.png)
+![alt text](docs/image-14.png)
 
-![alt text](image-15.png)
+![alt text](docs/image-15.png)
 
-![alt text](image-16.png)
+![alt text](docs/image-16.png)
 
 ```python
 # create vector retriever
@@ -197,37 +197,37 @@ ensemble_retriever = BM25Retriever.combine_retrievers(
 print('Hybrid retriever ready')
 ```
 
-![alt text](image-17.png)
+![alt text](docs/image-17.png)
 
-![alt text](image-18.png)
+![alt text](docs/image-18.png)
 
-![alt text](image-19.png)
+![alt text](docs/image-19.png)
 
-![alt text](image-20.png)
+![alt text](docs/image-20.png)
 
-![alt text](image-21.png)
+![alt text](docs/image-21.png)
 
-![alt text](image-22.png)
+![alt text](docs/image-22.png)
 
-![alt text](image-23.png)
+![alt text](docs/image-23.png)
 
-![alt text](image-24.png)
+![alt text](docs/image-24.png)
 
-![alt text](image-25.png)
+![alt text](docs/image-25.png)
 
 #### <b>HNSW (Hierarchical Navigable Small World):</b> is a graph-based algorithm for approximate nearest neighbor search in high-dimensional spaces. It is widely used in vector databases like Chroma to efficiently retrieve similar vectors (embeddings) from large datasets.
 
-![alt text](image-26.png)
+![alt text](docs/image-26.png)
 
-![alt text](image-27.png)
+![alt text](docs/image-27.png)
 
 #### Setting up m and ef
-![alt text](image-28.png)
+![alt text](docs/image-28.png)
 
 ### SCALING: 
-![ ](image-29.png)
+![ ](docs/image-29.png)
 
-![alt text](image-30.png)
+![alt text](docs/image-30.png)
 
 In this diagram, **Pinecone** and **pgvector** represent two contrasting production vector-storage strategies—**managed/serverless** vs. **self-hosted (inside PostgreSQL)**—once you move beyond local prototyping with tools like Chroma.
 
@@ -275,11 +275,11 @@ Right now we're running local/ephemeral Chroma instances in Python (`uv` + `lang
 2. **Portfolio & Resume Value:** Being able to explain *why* you chose a lightweight local store for prototyping versus `pgvector` (single-stack relational + vector) or Pinecone (managed scale with zero ops) shows production awareness—not just wiring up a demo chain.
 
 ### COSTING
-![alt text](image-31.png)
+![alt text](docs/image-31.png)
 
-![alt text](image-32.png)
+![alt text](docs/image-32.png)
 
-![alt text](image-33.png)
+![alt text](docs/image-33.png)
 
 ```python
 response = client.embeddings.create
@@ -289,27 +289,27 @@ response = client.embeddings.create
     dimensions=512 #reduced from 1536
 )
 ```
-![alt text](image-34.png)
+![alt text](docs/image-34.png)
 
-![alt text](image-35.png)
+![alt text](docs/image-35.png)
 
-![alt text](image-36.png)
+![alt text](docs/image-36.png)
 
-![alt text](image-37.png)
+![alt text](docs/image-37.png)
 
-![alt text](image-38.png)
+![alt text](docs/image-38.png)
 
-![alt text](image-39.png)
+![alt text](docs/image-39.png)
 
-![alt text](image-40.png)
+![alt text](docs/image-40.png)
 
-![alt text](image-41.png)
+![alt text](docs/image-41.png)
 
-![alt text](image-42.png)
+![alt text](docs/image-42.png)
 
-![alt text](image-43.png)
+![alt text](docs/image-43.png)
 
-![alt text](image-45.png)
+![alt text](docs/image-45.png)
 
 ## LATE CHUNKING
 ============================================================
@@ -543,4 +543,288 @@ models like Jina that support this natively.
     5. Options: Jina native, Contextual Retrieval, Parent-Child
     6. Combine multiple approaches for best results
 
-![alt text](image-46.png)
+![alt text](docs/image-46.png)
+
+### RAG that thinks, evaluates, and retries!
+
+## AGENTIC RAG GRAPH STRUCTURE
+
+
+    ┌─────────────────────────────────────────────────────────────┐
+    │                      START                                  │
+    └─────────────────────────┬───────────────────────────────────┘
+                              │
+                              ▼
+                    ┌─────────────────┐
+                    │    RETRIEVE     │
+                    │  (get docs from │
+                    │   vectorstore)  │
+                    └────────┬────────┘
+                             │
+                             ▼
+                    ┌─────────────────┐
+                    │     GRADE       │
+                    │ (LLM evaluates  │
+                    │   relevance)    │
+                    └────────┬────────┘
+                             │
+              ┌──────────────┼──────────────┐
+              │              │              │
+     (low relevance,   (good relevance)  (no docs,
+      can retry)                         out of retries)
+              │              │              │
+              ▼              ▼              ▼
+    ┌─────────────┐  ┌─────────────┐  ┌─────────────┐
+    │   REWRITE   │  │  GENERATE   │  │  FALLBACK   │
+    │ (improve    │  │  (create    │  │  (graceful  │
+    │   query)    │  │   answer)   │  │   failure)  │
+    └──────┬──────┘  └──────┬──────┘  └──────┬──────┘
+           │                │                │
+           │                ▼                ▼
+           │         ┌─────────────────────────┐
+           │         │          END            │
+           │         └─────────────────────────┘
+           │
+           └──────────► (back to RETRIEVE)
+
+    KEY INSIGHT: The loop between REWRITE → RETRIEVE → GRADE
+    allows the system to self-correct and improve retrieval!
+    
+
+## AGENTIC RAG DEMO
+
+### QUERY: How do I install LangGraph?
+
+[RETRIEVE] Searching for: 'How do I install LangGraph?'
+[RETRIEVE] Found 3 documents
+  1. langgraph_install.md: 
+            To install LangGraph, use pip: pip in...
+  2. langgraph_install.md: 
+            To install LangGraph, use pip: pip in...
+  3. langgraph_docs.md: 
+            LangGraph is a library for building s...
+
+[GRADE] Evaluating 3 documents for relevance...
+  request = self._build_request_config(
+  - langgraph_install.md: 1.00 (raw='1.0')
+  - langgraph_install.md: 1.00 (raw='1.0')
+  - langgraph_docs.md: 0.00 (raw='0.0'))
+
+[GRADE] Average relevance: 0.67
+
+[GRADE] Keeping 2/3 documents
+
+[ROUTER] Evaluating: score=0.67, retries=0/2, docs=2
+[ROUTER] -> GENERATE (good relevance)
+
+[GENERATE] Creating answer from 2 documents...
+[GENERATE] Answer generated
+
+### FINAL ANSWER:
+------------------------------------------------------------
+To install LangGraph, use pip with the following command: `pip install langgraph>=1.1.0` (Source: langgraph_install.md).
+
+## KEY TAKEAWAYS
+
+    1. Traditional RAG is one-shot: retrieve → generate
+    2. Agentic RAG adds evaluation and retry loops
+    3. LangGraph StateGraph enables cyclic workflows
+    4. Key pattern: retrieve → grade → [rewrite if needed] → generate
+    5. Graceful fallback when retrieval fails completely
+    6. This is THE production RAG pattern for 2026
+
+    WHEN TO USE AGENTIC RAG:
+    - Complex queries that might need reformulation
+    - High-stakes applications where answer quality matters
+    - When you have diverse document types
+    - User-facing applications (vs batch processing)
+
+![alt text](docs/image-47.png)
+
+![alt text](docs/image-48.png)
+
+Whereas **traditional RAG** matches isolated chunks by vector similarity and **agentic RAG** adds a loop to grade, rewrite, and retry those lookups, **Graph RAG** changes the *data structure and retrieval mechanism* itself: it indexes entities and relationships as a graph so you can traverse multi-hop connections and corpus-wide themes.
+
+### Core Differences
+
+| Dimension | Traditional RAG | Agentic RAG | Graph RAG |
+| --- | --- | --- | --- |
+| **Primary store** | Flat chunks + vector index | Same (often + tools/APIs/SQL) | Entities, relations, communities + vector/text index |
+| **Retrieval unit** | Top-$k$ nearest chunks | Iterative/rewritten/routed lookups | Subgraphs, multi-hop paths, community summaries |
+| **Control flow** | One-shot (`retrieve -> generate`) | Cyclic (`grade -> rewrite/retry -> generate`) | Traversal/expansion (can also be wrapped in an agent loop) |
+| **Strongest at** | Direct factoid & passage lookup | Ambiguous queries, noisy docs, fallbacks | Cross-document links, "how X affects Y," global synthesis |
+
+### What Graph RAG Actually Adds
+
+* **Multi-hop reasoning:** A vector search might miss two chunks that never share phrasing—for example, linking a policy change to an upstream service and a downstream client—whereas graph traversal follows explicit edges between them.
+* **Global / thematic synthesis:** Community summaries (the classic hierarchical GraphRAG pattern) let you answer corpus-wide questions like *"What are the main failure modes across all runbooks?"* without relying on a single top-$k$ window.
+* **Provenance & disambiguation:** Typed nodes and edges make it easier to separate similarly named entities and trace *why* two facts connect.
+
+### Trade-Offs vs. Your Current Stack
+
+* **Indexing & maintenance cost:** Extracting entities/relations (often with LLMs) and keeping graph edges synced with edits is much heavier than chunking + embedding.
+* **Latency & token overhead:** Graph construction and multi-hop expansion can bloat prompts if you pull whole neighborhoods unpruned.
+* **Orthogonal to agentic RAG:** They aren't mutually exclusive—in LangGraph you can keep your `grade_documents` / retry router and swap or augment the retriever with a graph/hybrid store (which fits cleanly alongside the Chroma/embedding work you've already been benchmarking).
+
+## GRAPHRAG ARCHITECTURE
+
+    ┌─────────────────────────────────────────────────────────────┐
+    │                    INDEXING PHASE                           │
+    └─────────────────────────────────────────────────────────────┘
+
+    Documents           LLM Extraction          Knowledge Graph
+    ┌─────────┐        ┌─────────────┐         ┌─────────────┐
+    │  Doc 1  │───────▶│  Extract    │────────▶│   Entities  │
+    │  Doc 2  │        │  Entities & │         │      +      │
+    │  Doc 3  │        │  Relations  │         │ Relationships│
+    └─────────┘        └─────────────┘         └─────────────┘
+                              │
+                              ▼
+                       ┌─────────────┐
+                       │  Community  │  (Group related entities)
+                       │  Detection  │
+                       └─────────────┘
+                              │
+                              ▼
+                       ┌─────────────┐
+                       │  Generate   │  (LLM summarizes each community)
+                       │  Summaries  │
+                       └─────────────┘
+
+
+    ┌─────────────────────────────────────────────────────────────┐
+    │                    QUERY PHASE                              │
+    └─────────────────────────────────────────────────────────────┘
+
+    User Query             Processing              Response
+    ┌─────────┐        ┌─────────────┐         ┌─────────────┐
+    │ "Who    │───────▶│ 1. Identify │────────▶│  "Mike and  │
+    │ works   │        │    entities │         │   Lisa work │
+    │ with    │        │ 2. Traverse │         │   in the    │
+    │ CEO's   │        │    graph    │         │   Executive │
+    │ asst?"  │        │ 3. Generate │         │   Dept..."  │
+    └─────────┘        └─────────────┘         └─────────────┘
+
+
+    TWO QUERY MODES:
+
+    LOCAL SEARCH (Multi-hop reasoning):
+    - Identify entities in query
+    - Traverse relationships to find answers
+    - Good for: specific questions about connections
+
+    GLOBAL SEARCH (Holistic understanding):
+    - Use community summaries
+    - Aggregate knowledge across documents
+    - Good for: "What are the main themes?" type questions
+    
+### IMPLEMENTATION OPTIONS
+
+
+    OPTION 1: Microsoft GraphRAG (Recommended for Full Implementation)
+    ─────────────────────────────────────────────────────────────────
+```bash
+    pip install graphrag
+
+    # Index documents
+    graphrag index --root ./my_docs
+
+    # Query
+    graphrag query --method local "Who works with the CEO?"
+    graphrag query --method global "What are the main themes?"
+```
+    Pros: Full-featured, well-documented, production-ready
+    Cons: Heavy, requires significant compute for indexing
+
+
+    OPTION 2: LangGraph + Neo4j (Custom Implementation)
+    ─────────────────────────────────────────────────────────────────
+ ```python
+    from langchain_community.graphs import Neo4jGraph
+    from langchain.chains import GraphCypherQAChain
+
+    graph = Neo4jGraph(url="bolt://localhost:7687")
+
+    chain = GraphCypherQAChain.from_llm(
+        llm=ChatOpenAI(),
+        graph=graph,
+        verbose=True
+    )
+    result = chain.invoke("Who reports to the CEO?")
+```
+    Pros: Full control, integrates with existing Neo4j
+    Cons: Need to manage Neo4j, manual entity extraction
+
+
+    OPTION 3: LlamaIndex Knowledge Graph Index
+    ─────────────────────────────────────────────────────────────────
+```python
+    from llama_index.core import KnowledgeGraphIndex
+
+    kg_index = KnowledgeGraphIndex.from_documents(
+        documents,
+        max_triplets_per_chunk=10,
+        include_embeddings=True
+    )
+    query_engine = kg_index.as_query_engine()
+    response = query_engine.query("Who works in Engineering?")
+```
+    Pros: Easy to use, good LlamaIndex integration
+    Cons: Less powerful than full GraphRAG
+
+
+    OPTION 4: Hybrid - Vector + Graph
+    ─────────────────────────────────────────────────────────────────
+    Combine traditional RAG with graph traversal:
+
+    1. Vector search to find relevant documents
+    2. Extract entities from retrieved docs
+    3. Graph traversal for multi-hop reasoning
+    4. LLM synthesizes final answer
+
+    Pros: Best of both worlds
+    Cons: More complex to implement
+
+
+    WHEN TO USE GRAPHRAG:
+    ─────────────────────────────────────────────────────────────────
+    ✅ Documents describe relationships (org charts, research papers)
+    ✅ Queries need multi-hop reasoning
+    ✅ "Who/what is connected to X?" type questions
+    ✅ Need global summarization across documents
+
+    ❌ Simple fact retrieval (use standard RAG)
+    ❌ Small document sets (<100 docs)
+    ❌ Real-time indexing requirements
+    ❌ Cost-sensitive applications (indexing is expensive)
+    
+### KEY TAKEAWAYS
+
+    1. Traditional RAG fails at multi-hop reasoning
+    2. GraphRAG builds knowledge graphs from documents
+    3. Entities (nodes) + Relationships (edges) = traversable structure
+    4. Local search: traverse graph for specific answers
+    5. Global search: use community summaries for themes
+    6. Use when: relationships matter, multi-hop queries expected
+    7. Microsoft GraphRAG is the go-to production implementation
+
+![alt text](docs/image-49.png)
+
+**ColPali** is *not* "send an image + prompt to a VLM to turn it into text paragraphs for chunking." What you just described is **VLM captioning / multimodal ingestion**, which is a *different* pattern from ColPali.
+
+### 1. What You Described (VLM Captioning / Conversion)
+
+* **Pipeline:** Page image → VLM prompt (*"summarize this table/page into text"*) → chunk text → embed text vectors → store in a standard text vector DB.
+* **Weakness:** You still have a lossy text bottleneck—if the captioner paraphrases or drops a cell value, retrieval can never recover it.
+
+### 2. What ColPali Actually Does (No Text Chunks at Index Time)
+
+* **Indexing:** Renders the page as an image and runs a vision-language backbone (originally PaliGemma) to produce **patch-level embeddings** (e.g., ~1,024 vectors per page) directly in embedding space—no OCR, no text chunks, no paragraph rewriting.
+* **Retrieval:** Encodes the user's text query into token vectors and scores pages via **late interaction (MaxSim)** against those visual patches.
+* **Generation:** Hands the **retrieved page image(s)** directly to a multimodal LLM/VLM to answer, rather than feeding it a re-chunked text transcript.
+
+### 3. Why It Still Feels "VLM-Dependent"
+
+You *do* depend on a VLM at **index time** (to compute the visual patch representations) and usually at **answer time** (to read the returned page image), and in practice teams often combine it with hybrid text search or quantization to keep multi-vector storage manageable. The key distinction is simply **embeddings vs. text synthesis**: ColPali stores vectors of the visual layout, not LLM-generated text chunks.
+
+![alt text](docs/image-50.png)
