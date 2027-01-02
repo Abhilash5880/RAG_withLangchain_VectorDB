@@ -26,7 +26,6 @@ In a production RAG architecture, **LangChain handles the data ingestion and bas
 | --- | --- | --- |
 | **Document Ingestion & Parsing** | **LangChain** (`langchain_community`, `langchain_text_splitters`) | Standardizes loading PDFs (`PyPDFLoader`), text files (`TextLoader`), and web pages into unified `Document(page_content, metadata)` objects, then splits them into chunks.
 
- |
 | **Embeddings & Vector Store** | **LangChain** (`langchain_google_genai`, `pgvector`) | Converts chunks into vectors and exposes your database as a standard `.as_retriever()` tool. |
 | **Basic (Naive) RAG** | **LangChain** (LCEL Chains) | Runs a linear one-shot pipe: `Query → Retrieve top-k chunks → Stuff into prompt → Generate answer`. Works when the first retrieval hits the right data, but hallucinates or fails if the retrieved chunks are irrelevant. |
 | **Agentic / Self-Correcting RAG** | **LangGraph** (`StateGraph`, `Nodes`, `Conditional Edges`) | Turns retrieval into a decision loop:<br>
